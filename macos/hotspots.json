@@ -1,0 +1,92 @@
+﻿{
+    "Arrow":  {
+                  "x32":  4,
+                  "y32":  3,
+                  "frames":  1,
+                  "linux":  "left_ptr"
+              },
+    "Help":  {
+                 "x32":  3,
+                 "y32":  2,
+                 "frames":  1,
+                 "linux":  "question_arrow"
+             },
+    "AppStarting":  {
+                        "x32":  3,
+                        "y32":  2,
+                        "frames":  12,
+                        "linux":  "left_ptr_watch"
+                    },
+    "Wait":  {
+                 "x32":  16,
+                 "y32":  16,
+                 "frames":  12,
+                 "linux":  "watch"
+             },
+    "Crosshair":  {
+                      "x32":  16,
+                      "y32":  16,
+                      "frames":  1,
+                      "linux":  "crosshair"
+                  },
+    "IBeam":  {
+                  "x32":  16,
+                  "y32":  16,
+                  "frames":  1,
+                  "linux":  "xterm"
+              },
+    "NWPen":  {
+                  "x32":  5,
+                  "y32":  27,
+                  "frames":  1,
+                  "linux":  "pencil"
+              },
+    "No":  {
+               "x32":  3,
+               "y32":  2,
+               "frames":  1,
+               "linux":  "crossed_circle"
+           },
+    "SizeNS":  {
+                   "x32":  16,
+                   "y32":  16,
+                   "frames":  1,
+                   "linux":  "sb_v_double_arrow"
+               },
+    "SizeWE":  {
+                   "x32":  16,
+                   "y32":  16,
+                   "frames":  1,
+                   "linux":  "sb_h_double_arrow"
+               },
+    "SizeNWSE":  {
+                     "x32":  16,
+                     "y32":  16,
+                     "frames":  1,
+                     "linux":  "bottom_right_corner"
+                 },
+    "SizeNESW":  {
+                     "x32":  16,
+                     "y32":  16,
+                     "frames":  1,
+                     "linux":  "bottom_left_corner"
+                 },
+    "SizeAll":  {
+                    "x32":  16,
+                    "y32":  16,
+                    "frames":  1,
+                    "linux":  "fleur"
+                },
+    "UpArrow":  {
+                    "x32":  16,
+                    "y32":  3,
+                    "frames":  1,
+                    "linux":  "center_ptr"
+                },
+    "Hand":  {
+                 "x32":  14,
+                 "y32":  3,
+                 "frames":  1,
+                 "linux":  "hand2"
+             }
+}

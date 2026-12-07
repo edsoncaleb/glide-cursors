@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+linux/theme/index.theme text eol=lf
+*.cmd text eol=crlf
+*.cur binary
+*.ani binary
+*.png binary
+linux/theme/cursors/* binary
