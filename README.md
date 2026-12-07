@@ -16,7 +16,7 @@ Tema de cursores minimalista: puntero gris oscuro `#333`, borde blanco y sombra 
 
 1. Descarga el repo (botón **Code → Download ZIP**) y descomprímelo, o clónalo:
    ```
-   git clone https://github.com/TU-USUARIO/glide-cursors.git
+   git clone https://github.com/edsoncaleb/glide-cursors.git
    ```
 2. Entra en la carpeta `windows` y haz **doble clic en `install.cmd`**.
 3. Listo. Si no lo ves de inmediato, cierra sesión y vuelve a entrar.
