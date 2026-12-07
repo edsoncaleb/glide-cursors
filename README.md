@@ -14,23 +14,28 @@ Tema de cursores minimalista: puntero gris oscuro `#333`, borde blanco y sombra 
 
 ## Windows
 
-1. Descarga el repo (botón **Code → Download ZIP**) y descomprímelo, o clónalo:
-   ```
-   git clone https://github.com/edsoncaleb/glide-cursors.git
-   ```
-2. Entra en la carpeta `windows` y haz **doble clic en `install.cmd`**.
-3. Listo. Si no lo ves de inmediato, cierra sesión y vuelve a entrar.
+**Instalar (2 minutos, sin administrador):**
 
-No necesita administrador. El instalador:
+1. Descarga **[glide-cursors-windows.zip](https://github.com/edsoncaleb/glide-cursors/releases/latest/download/glide-cursors-windows.zip)**.
+2. Haz clic derecho en el zip → **Extraer todo...** y abre la carpeta resultante. No ejecutes el instalador desde dentro del zip: no funciona.
+3. Doble clic en **`install.cmd`**.
+   - Si Windows muestra "Windows protegió su equipo": pulsa **Más información → Ejecutar de todas formas**. Aparece porque el archivo viene de internet y no está firmado. Los scripts son texto plano y puedes leerlos antes (`install.ps1`).
+4. Cuando diga "Glide instalado", pulsa una tecla. Si no ves el cambio de inmediato, cierra sesión y vuelve a entrar.
 
-- copia los cursores a `%LOCALAPPDATA%\GlideCursors`,
-- guarda un respaldo de tus cursores actuales,
-- crea y selecciona el esquema **Glide** (Configuración → Bluetooth y dispositivos → Mouse → Puntero adicional del mouse),
-- desactiva "Permitir que los temas cambien los punteros". Sin esto, un cambio de tema, fondo o color puede devolver la flecha anterior.
+**Comprobar que quedó:** Configuración → Bluetooth y dispositivos → Mouse → *Configuración adicional del mouse* → pestaña **Punteros**. En "Esquema" debe aparecer **Glide**.
 
 **Desinstalar:** doble clic en `uninstall.cmd`. Restaura tus cursores anteriores y el ajuste de temas.
 
-Los `.cur` incluyen varios tamaños (32, 48 y 64 px), así que se ven bien con distintas escalas de pantalla.
+**Qué hace el instalador** (todo dentro de tu usuario, no toca archivos del sistema):
+
+- copia los cursores a `%LOCALAPPDATA%\GlideCursors`,
+- guarda un respaldo de tus cursores actuales,
+- crea y selecciona el esquema **Glide** en `HKCU\Control Panel\Cursors`,
+- desactiva "Permitir que los temas cambien los punteros". Sin esto, un cambio de tema, fondo o color puede devolver la flecha anterior.
+
+**Verificar la descarga (opcional):** cada release incluye `SHA256SUMS.txt`. En PowerShell: `Get-FileHash glide-cursors-windows.zip` debe coincidir.
+
+Los `.cur` incluyen varios tamaños (32, 48 y 64 px), así que se ven bien con distintas escalas de pantalla. Si prefieres clonar el repo: `git clone https://github.com/edsoncaleb/glide-cursors.git` y usa la carpeta `windows`.
 
 ## Linux
 
@@ -75,7 +80,7 @@ assets/    vista previa
 
 Minimal cursor theme: dark `#333` pointer, white outline, soft shadow. 15 states, 2 animated.
 
-- **Windows:** run `windows/install.cmd` (user-level, no admin; backs up your current cursors; `uninstall.cmd` restores them).
+- **Windows:** download `glide-cursors-windows.zip` from Releases, extract, run `install.cmd` (user-level, no admin; backs up your current cursors; `uninstall.cmd` restores them).
 - **Linux:** run `linux/install.sh` (installs to `~/.local/share/icons/Glide`, activates on GNOME/KDE/Cinnamon/MATE). Not yet tested on a real desktop.
 - **macOS:** no native support for system cursors; PNGs provided in `macos/`.
 - **Rebuild:** `powershell -File src\build.ps1 -ArtScale 0.75` (Windows only).
