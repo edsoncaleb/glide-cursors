@@ -4,8 +4,10 @@
 #   --no-apply  solo copia el tema, no lo activa en el escritorio.
 set -eu
 
-NAME="Glide"
 HERE=$(cd "$(dirname "$0")" && pwd)
+# El nombre del tema (p. ej. Glide, Glide-Orange) viene de theme/index.theme
+NAME=$(sed -n 's/^Name=//p' "$HERE/theme/index.theme" 2>/dev/null | head -n 1 | tr -d '\r')
+[ -n "$NAME" ] || NAME="Glide"
 SRC="$HERE/theme"
 DEST="${XDG_DATA_HOME:-$HOME/.local/share}/icons/$NAME"
 APPLY=1

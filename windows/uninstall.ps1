@@ -4,7 +4,6 @@
        powershell -ExecutionPolicy Bypass -File uninstall.ps1
 #>
 $ErrorActionPreference = 'Stop'
-$theme = 'Glide'
 $dest  = Join-Path $env:LOCALAPPDATA 'GlideCursors'
 $key   = 'HKCU:\Control Panel\Cursors'
 $thk   = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes'
@@ -33,7 +32,14 @@ if (Test-Path $bk) {
   Set-ItemProperty $thk -Name ThemeChangesMousePointers -Value 1 -Type DWord
 }
 
-Remove-ItemProperty "$key\Schemes" -Name $theme -ErrorAction SilentlyContinue
+# Quita todos los esquemas Glide (uno por variante instalada)
+$sk = "$key\Schemes"
+if (Test-Path $sk) {
+  foreach ($p in (Get-Item $sk).Property) {
+    $v = [string](Get-ItemPropertyValue $sk -Name $p)
+    if ($v -like '*\GlideCursors\*') { Remove-ItemProperty $sk -Name $p -ErrorAction SilentlyContinue }
+  }
+}
 
 Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class GlideApply { [DllImport("user32.dll")] public static extern bool SystemParametersInfo(uint a, uint b, System.IntPtr c, uint d); }'
 [GlideApply]::SystemParametersInfo(0x57, 0, [IntPtr]::Zero, 3) | Out-Null
@@ -41,4 +47,4 @@ Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class Gli
 if ((Split-Path $dest -Leaf) -eq 'GlideCursors') {
   try { Remove-Item $dest -Recurse -Force } catch { Write-Host "No pude borrar $dest (puede estar en uso). Borrala tras reiniciar sesion." }
 }
-Write-Host "Glide desinstalado. Tus cursores anteriores fueron restaurados."
+Write-Host "Glide desinstalado (todas las variantes). Tus cursores anteriores fueron restaurados."
