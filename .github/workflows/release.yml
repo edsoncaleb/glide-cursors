@@ -1,0 +1,36 @@
+name: Release
+
+# Al subir un tag que empiece por "v" (por ejemplo v1.1.0), construye todos los zips
+# con src/package.ps1 y crea el release con los archivos y SHA256SUMS.txt.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Construir los zips
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File src/package.ps1
+
+      - name: Crear el release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="docs/releases/${GITHUB_REF_NAME}.md"
+          if [ -f "$NOTES" ]; then
+            gh release create "$GITHUB_REF_NAME" dist/release/*.zip dist/release/SHA256SUMS.txt \
+              --title "Glide cursors $GITHUB_REF_NAME" --notes-file "$NOTES"
+          else
+            gh release create "$GITHUB_REF_NAME" dist/release/*.zip dist/release/SHA256SUMS.txt \
+              --title "Glide cursors $GITHUB_REF_NAME" --generate-notes
+          fi
